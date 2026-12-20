@@ -1,0 +1,7 @@
+-r requirements.txt
+jupyter>=1
+matplotlib>=3.8
+seaborn>=0.13
+xgboost>=2
+shap>=0.45
+ipywidgets>=8

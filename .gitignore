@@ -1,0 +1,15 @@
+# Local data (contains individual listing/host information; do not publish)
+data/*
+!data/README.md
+# New experiments can contain per-listing observations and overwritten artifacts.
+experiments/
+catboost_info/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+.vscode/
+.pytest_cache/

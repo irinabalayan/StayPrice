@@ -1,0 +1,2 @@
+# Local input data (not tracked in Git)
+The private download includes the supplied `listings.csv` and three original per-listing analysis exports so you can reproduce the notebook locally. Individual listing metadata, coordinates and host details are excluded from Git via .gitignore. Keep these files local unless you confirm that you have permission to redistribute them. The web application does not need these CSVs to run: the final model and aggregate market summaries are already included.

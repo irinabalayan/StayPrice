@@ -1,0 +1,1 @@
+"""StayPrice AI inference service."""

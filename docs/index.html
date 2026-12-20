@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e38"><title>StayPrice AI — Berlin pricing intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <a href="#predict" class="brand" aria-label="StayPrice AI home"><span class="brand-icon">S<span>↗</span></span><span>StayPrice<span class="brand-ai">AI</span><small>BERLIN · PRICING LAB</small></span></a>
+ <nav aria-label="Dashboard navigation">
+  <a href="#predict" class="nav active" data-page="predict"><span class="nav-icon">⌂</span>Price predictor</a>
+  <a href="#market" class="nav" data-page="market"><span class="nav-icon">▥</span>Market insights</a>
+  <a href="#model" class="nav" data-page="model"><span class="nav-icon">◈</span>Model performance</a>
+  <a href="#about" class="nav" data-page="about"><span class="nav-icon">◎</span>About the project</a>
+ </nav>
+ <div class="side-bottom"><div class="status"><i></i><span><b>CatBoost model</b><small id="engine-label">Loading model…</small></span></div><p>Machine Learning · Course project</p></div>
+</aside>
+<main>
+ <header class="top"><span id="breadcrumb">Price predictor</span><div class="snapshot"><span class="dot"></span> Berlin · December 2023 snapshot</div></header>
+ <section class="page" id="predict">
+  <div class="intro"><div><p class="eyebrow">MACHINE LEARNING / REGRESSION</p><h1>Find your property's<br class="desktop"> nightly price.</h1><p class="intro-text">Explore what a Berlin listing could cost based on its property characteristics, location and reviews.</p></div><div class="intro-figure"><div class="mini-title">Median price by room type</div><div class="mini-row"><span>Hotel</span><i style="width:100%"></i><b>130.5</b></div><div class="mini-row"><span>Entire</span><i style="width:82%"></i><b>107</b></div><div class="mini-row"><span>Private</span><i style="width:46%"></i><b>60</b></div><div class="mini-row"><span>Shared</span><i style="width:15%"></i><b>19</b></div></div></div>
+  <div class="stats">
+   <div class="stat"><small>Listings analyzed</small><strong>9,374</strong><span>of 13,327 original records</span></div>
+   <div class="stat"><small>Berlin median nightly price</small><strong>91.00</strong><span>Historical listed prices</span></div>
+   <div class="stat"><small>Held-out model MAE</small><strong id="header-mae">—</strong><span>Price units · lower is better</span></div>
+  </div>
+  <div class="predict-layout">
+   <section class="panel form-panel"><div class="panel-heading"><div><h2>Property details</h2><p>Describe the listing you'd like to price.</p></div><button id="reset" type="button" class="text-btn">Reset</button></div>
+   <form id="property-form">
+    <div class="form-section"><h3>Location</h3><div class="fields"><label>District<select id="district" required></select></label><label>Neighbourhood<select id="neighbourhood" required></select></label></div></div>
+    <div class="form-section"><h3>Property</h3><div class="fields"><label>Room type<select id="room" required></select></label><label>Property type<select id="property" required></select></label><label>Guests<input id="guests" type="number" min="1" max="16" step="1" value="4" required></label><label>Bedrooms <small>(0 for studio)</small><input id="bedrooms" type="number" min="0" max="14" step="1" value="2" required></label><label>Beds<input id="beds" type="number" min="1" max="29" step="1" value="2" required></label><label>Bathrooms<input id="baths" type="number" min="0" max="10" step=".5" value="1" required></label></div><label class="check"><input type="checkbox" id="shared"> Shared bathroom</label></div>
+    <div class="form-section"><h3>Booking &amp; reviews</h3><div class="fields"><label>Minimum nights<input type="number" min="1" max="365" step="1" id="nights" value="2" required></label><label>Available nights per year<input type="number" min="0" max="365" id="availability" value="168" required></label><label>Number of reviews<input type="number" min="0" max="2363" id="reviews" value="11" required></label><label>Overall review rating<input type="number" min="0" max="5" step=".01" id="rating" value="4.84" placeholder="Unknown"></label></div><label class="check"><input type="checkbox" id="instant"> Instant booking available</label></div>
+    <details><summary>How missing information is handled</summary><p>Neighbourhood coordinates use training-set medians. Unspecified host and review details use training-set defaults. Amenities could not be learned because the dataset's amenities arrays were empty. No amenity adjustments are applied.</p></details>
+    <button id="submit" class="primary" type="submit" disabled><span>Estimate nightly price</span><span>↗</span></button><p id="form-message" class="hint" aria-live="polite">Loading the trained model…</p>
+   </form></section>
+   <aside class="results-column">
+    <section class="result-panel" aria-live="polite"><div class="result-top"><span class="result-badge"><i></i> MODEL ESTIMATE</span><span>CATBOOST</span></div><div class="result-label">Predicted nightly price</div><div class="price"><span id="prediction">—</span><small> / night</small></div><p id="property-summary">Complete your property details to estimate.</p><div class="benchmark"><div><span>Comparable room &amp; district median</span><strong id="benchmark">—</strong></div><span class="comparison" id="comparison">—</span></div><div class="result-foot"><span>Hold-out MAE: <b id="error-mae">—</b></span><span>Not a guaranteed rate</span></div></section>
+    <section class="panel scenario"><div class="panel-heading"><div><h2>Guest capacity</h2><p>How the estimate changes with guests</p></div></div><div id="scenario-chart" class="bar-chart" aria-live="polite"><p class="muted">Estimates will appear here.</p></div><p class="hint">Changes only guest count and guests per bed; other settings stay fixed. These are model scenarios, not causal effects.</p></section>
+    <section class="info-card"><span class="info-icon">i</span><div><b>Historical data, not live rates</b><p>Prices reflect the dataset's numeric nightly price units. The original currency was not independently verified. Estimates exclude booking fees and future demand.</p></div></section>
+   </aside>
+  </div>
+ </section>
+ <section class="page" id="market" hidden>
+  <div class="page-intro"><p class="eyebrow">EXPLORATORY DATA ANALYSIS</p><h1>Berlin market insights.</h1><p class="intro-text">Explore historical prices and room types across Berlin's 12 districts.</p></div>
+  <div class="stats"><div class="stat"><small>Median price</small><strong>91</strong><span>All 9,374 priced listings</span></div><div class="stat"><small>Average price</small><strong>124.52</strong><span>Affected by high-priced listings</span></div><div class="stat"><small>Maximum recorded price</small><strong>24,999</strong><span>Extreme value retained</span></div></div>
+  <div class="market-layout"><section class="panel"><div class="panel-heading"><div><h2>District median prices</h2><p>Median nightly price · source units</p></div><label class="filter-label">Room type<select id="market-filter"><option value="all">All room types</option></select></label></div><div id="district-chart" class="rank-chart"></div></section><section class="panel"><div class="panel-heading"><div><h2>Room types</h2><p>Share of listings &amp; median price</p></div></div><div id="room-chart"></div><div class="market-note"><b>Entire homes dominate the dataset.</b><p>Room type and neighbourhood are important predictors, but individual property characteristics also matter.</p></div></section></div>
+  <section class="panel" style="margin-top:20px"><div class="panel-heading"><div><h2>Room price by district</h2><p>Median price for each district and room type; — indicates no observed listings.</p></div></div><div class="table-scroll"><table id="market-table"></table></div></section>
+ </section>
+ <section class="page" id="model" hidden>
+  <div class="page-intro"><p class="eyebrow">EVALUATION / HOST-GROUPED SPLIT</p><h1>Model performance.</h1><p class="intro-text">Tuned CatBoost was selected for its cross-validation performance. Explore the evaluation of the model powering this app.</p></div>
+  <div class="stats"><div class="stat"><small>Test MAE</small><strong id="metric-mae">—</strong><span>Average absolute error</span></div><div class="stat"><small>Test RMSE</small><strong id="metric-rmse">—</strong><span>Penalizes large errors</span></div><div class="stat"><small>Test R²</small><strong id="metric-r2">—</strong><span>Variance explained</span></div></div>
+  <div class="market-layout"><section class="panel"><div class="panel-heading"><div><h2>Model comparison</h2><p>Original notebook · five-fold CV MAE</p></div></div><div class="rank-chart" id="model-chart"></div><p class="hint">Lower MAE is better. Tuned CatBoost was only marginally better than untuned CatBoost in cross-validation.</p></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Deployed model vs baseline</h2><p>Same held-out host groups · MAE</p></div></div><div id="baseline-chart" class="rank-chart"></div><div class="market-note"><strong id="improvement">—</strong><p>lower test MAE than a median-price dummy baseline.</p></div><h3>Hyperparameters</h3><dl class="params"><dt>Iterations</dt><dd>700</dd><dt>Depth</dt><dd>7</dd><dt>Learning rate</dt><dd>0.05</dd><dt>L2 leaf regularization</dt><dd>3</dd><dt>Random strength</dt><dd>2</dd></dl></section></div>
+  <section class="panel" style="margin-top:20px"><div class="panel-heading"><div><h2>Interpreting these metrics</h2><p>What the model can and cannot tell us</p></div></div><div class="three-notes"><div><b>Group splitting prevents host overlap</b><p>7,569 development rows and 1,805 held-out rows; hosts are kept in separate splits.</p></div><div><b>Log transformation</b><p>The model fits log(1 + price) to reduce the influence of extreme prices, then converts predictions back.</p></div><div><b>Original notebook model</b><p>The saved Tuned CatBoost model is used directly by the Python API. The browser version uses an export of that same model. Test MAE 42.17, RMSE 112.83 and R² 0.258 match the recorded notebook results.</p></div></div></section>
+ </section>
+ <section class="page" id="about" hidden>
+  <div class="page-intro"><p class="eyebrow">STAYPRICE AI 2.0</p><h1>From listings to predictions.</h1><p class="intro-text">A machine learning course project investigating the factors that influence Airbnb nightly listing prices in Berlin.</p></div>
+  <div class="panel"><h2>Project pipeline</h2><div class="pipeline"><div><span>01</span><h3>Collect</h3><p>Berlin listing snapshot, December 2023. 13,327 rows and 75 columns.</p></div><div><span>02</span><h3>Clean</h3><p>Convert price strings, remove missing and nonpositive target values, inspect extremes.</p></div><div><span>03</span><h3>Engineer</h3><p>Extract bedrooms and bathrooms, derive distance, booking and review features.</p></div><div><span>04</span><h3>Train</h3><p>Compare regression approaches, tune CatBoost and evaluate on separate hosts.</p></div><div><span>05</span><h3>Deploy</h3><p>Run the original model through a Python prediction API or its equivalent browser export.</p></div></div></div>
+  <section class="panel" style="margin-top:20px"><h2>Limitations &amp; next steps</h2><ul class="limitations"><li>Collect current listings and calendar prices to model seasonality and special events.</li><li>Recover real amenity information, as it is missing in this snapshot.</li><li>Improve prediction of unusually expensive properties and evaluate errors by listing segment.</li><li>Use fresh hold-out data to validate performance over time and consider uncertainty estimates.</li></ul><p class="hint">No live Airbnb connection. The project estimates listed price, not bookings, revenue, or the best price to charge.</p></section>
+ </section>
+ <footer>StayPrice AI <span>·</span> Machine Learning course project <span>·</span> Berlin dataset, December 2023</footer>
+</main></div>
+<script type="module" src="app.mjs"></script>
+</body></html>

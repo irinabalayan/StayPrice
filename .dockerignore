@@ -1,0 +1,6 @@
+data/
+experiments/
+.venv/
+.git/
+__pycache__/
+*.ipynb
